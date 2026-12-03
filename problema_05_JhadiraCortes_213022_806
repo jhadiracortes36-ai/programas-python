@@ -1,0 +1,54 @@
+# Autor: jhadira cortes
+# GRUPO:213022_806
+# Universidad Nacional Abierta y a Distancia - UNAD
+# ZONA SUR - UDR - PUERTO ASIS PUTUMAYO
+# Curso: Fundamentos de Programación (213022)
+# Fase 5 - Evaluación Final POA
+# Problema 5: Cálculo de horas semanales y clasificación de jornada laboral
+
+def procesar_jornada_recurso(registro_recurso):
+    """
+    Calcula la suma total de horas semanales de un recurso y clasifica su jornada.
+    Recibe una lista con el formato: [Nombre, Lunes, Martes, Miércoles, Jueves, Viernes]
+    Retorna una tupla: (total_horas, clasificacion)
+    """
+    # Sumamos las horas desde el índice 1 hasta el 5 (Lunes a Viernes)
+    total_horas = 0
+    for i in range(1, len(registro_recurso)):
+        total_horas += registro_recurso[i]
+    
+    # Lógica de negocio para clasificar la jornada
+    if total_horas > 40:
+        clasificacion = "Sobretiempo"
+    else:
+        clasificacion = "Horario estándar" 
+    return total_horas, clasificacion
+
+def generar_reporte(matriz_horas):
+    """
+    Recorre la matriz de recursos, invoca la función de cálculo y muestra
+    los resultados en pantalla.
+    """
+    print("=" * 65)
+    print(f"{'RECURSO':<20} | {'TOTAL HORAS':<15} | {'CLASIFICACIÓN':<20}")
+    print("=" * 65)
+    for recurso in matriz_horas:
+        nombre = recurso[0]
+        # Llamada a la función modular
+        total, estado = procesar_jornada_recurso(recurso)
+        print(f"{nombre:<20} | {total:<15} | {estado:<20}")
+        
+    print("=" * 65)
+
+# --- BLOQUE PRINCIPAL (MAIN) ---
+if __name__ == "__main__":
+    # Matriz inicial con 4 recursos: [Nombre, Lunes, Martes, Miércoles, Jueves, Viernes]
+    datos_equipo = [
+        ["Carlos Mendoza", 8, 8, 8, 8, 8],      # Total: 40 -> Horario estándar
+        ["Laura Gómez", 9, 8.5, 9, 8, 9.5],    # Total: 44 -> Sobretiempo
+        ["Andrés Rojas", 7, 8, 7.5, 8, 7.5],   # Total: 38 -> Horario estándar
+        ["Sofía Castro", 10, 9, 8, 8, 8]       # Total: 43 -> Sobretiempo
+    ]
+    
+    # Ejecución del reporte
+    generar_reporte(datos_equipo)
